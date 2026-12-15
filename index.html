@@ -51,6 +51,13 @@ footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);f
 .comment-entry img{display:block;max-width:min(100%,360px);max-height:320px;object-fit:contain;border-radius:8px;margin-top:9px}
 .comment-empty{color:#8792a5;font-size:13px}
 </style>
+
+<style>
+.litvin-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+.litvin-gallery figure{margin:0;overflow:hidden;border:1px solid rgba(198,164,92,.2);border-radius:11px;background:#080d16}
+.litvin-gallery img{display:block;width:100%;height:230px;object-fit:cover}
+.litvin-gallery figcaption{padding:9px 11px;color:#aab4c3;font-size:12px}
+</style>
 </head>
 <body>
 <header><div class="wrap top">
@@ -131,7 +138,14 @@ footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);f
     <span class="tag">НОВОЕ ДОСЬЕ · МЕДИАПЕРСОНА</span>
     <h2 class="news-title" style="font-size:clamp(23px,4vw,34px);margin-top:12px">МИХАИЛ ЛИТВИН</h2>
     <p class="muted">Блогер, стример и предприниматель. Человек, у которого даже обычный ролик рискует превратиться в большое шоу.</p>
-    <div class="facts">
+    
+    <div class="litvin-gallery" aria-label="Фотографии Михаила Литвина">
+      <figure><img src="https://s0.rbk.ru/v6_top_pics/media/img/3/13/347289002305133.webp" alt="Портрет Михаила Литвина" loading="lazy"><figcaption>Портрет блогера · фото РБК</figcaption></figure>
+      <figure><img src="https://news.store.rambler.ru/img/a53eb1a7f47d991913e52f2fa5884f4d?img-1-resize=height%3A400%2Cfit%3Amax&img-2-filter=sharpen&img-format=auto" alt="Михаил Литвин рядом с автомобилем" loading="lazy"><figcaption>Михаил Литвин на городской улице · фото из публикации Rambler</figcaption></figure>
+      <figure><img src="https://www.m24.ru/b/d/nBkSUhL2h1Mkn8iyI76BrNOp2Z318Ji-miDHnvyDoGuQYX7XByXLjCdwu5tI-BaO-42NvWWBK8AqGfS8kjIzIymM8G1N_xHb1A%3DeeBjO0vIsD5OoLu_YsLSow.jpg" alt="Михаил Литвин делает селфи в лифте" loading="lazy"><figcaption>Фото из материала Москва 24</figcaption></figure>
+      <figure><img src="https://uznayvse.ru/images/content/2024/10/14/mikhail-litvin_11.jpg" alt="Михаил Литвин в чёрной толстовке на фоне гор" loading="lazy"><figcaption>Портрет на фоне гор · фото «Узнай всё»</figcaption></figure>
+    </div>
+<div class="facts">
       <div class="fact"><small>Родной город</small><strong>Южно-Сахалинск</strong></div>
       <div class="fact"><small>Начало YouTube-пути</small><strong>2016 год</strong></div>
       <div class="fact"><small>Известен благодаря</small><strong>Пранкам и масштабным видео</strong></div>
