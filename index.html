@@ -33,6 +33,24 @@ h2{font-size:clamp(25px,4vw,38px);line-height:1.08;margin:14px 0 10px} .muted{co
 footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);font-size:13px}
 @media(max-width:760px){nav{display:none} .grid{grid-template-columns:1fr} .photo{height:300px} .hero{padding-top:38px}}
 </style>
+
+<style>
+.comment-box{margin-top:22px;padding:16px;border:1px solid rgba(198,164,92,.22);border-radius:12px;background:rgba(5,9,16,.55)}
+.comment-box h3{margin:0 0 12px;color:var(--gold);font-size:15px;letter-spacing:.08em}
+.comment-form{display:grid;gap:9px}
+.comment-form input,.comment-form textarea{width:100%;box-sizing:border-box;background:#0b111c;color:var(--text);border:1px solid #303b4c;border-radius:8px;padding:11px;font:inherit}
+.comment-form textarea{min-height:84px;resize:vertical}
+.comment-form input[type=file]{font-size:13px}
+.comment-form button{justify-self:start;background:var(--gold);color:#10131a;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}
+.comment-status{font-size:13px;color:#b9c3d2;min-height:18px}
+.comment-list{display:grid;gap:10px;margin-top:14px}
+.comment-entry{padding:11px;border:1px solid rgba(255,255,255,.09);border-radius:9px;background:rgba(255,255,255,.025);overflow-wrap:anywhere}
+.comment-entry strong{color:var(--gold);font-size:13px}
+.comment-entry p{margin:6px 0 0;white-space:pre-wrap}
+.comment-entry time{display:block;color:#8490a2;font-size:11px;margin-top:6px}
+.comment-entry img{display:block;max-width:min(100%,360px);max-height:320px;object-fit:contain;border-radius:8px;margin-top:9px}
+.comment-empty{color:#8792a5;font-size:13px}
+</style>
 </head>
 <body>
 <header><div class="wrap top">
@@ -73,6 +91,8 @@ footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);f
       <p>После инцидента в жилом доме ПОПОТАТИПО, согласно предыдущей сводке редакции, был задержан и доставлен в больницу. Подробности той истории уточняются.</p>
       <p class="muted">Жильцы до сих пор обсуждают произошедшее.</p>
     </div>
+<div class="comment-box" data-comment-section="news" data-comment-id="002"><h3>💬 КОММЕНТАРИИ</h3><div class="comment-list"><div class="comment-empty">Загружаем комментарии…</div></div><form class="comment-form"><input name="nickname" maxlength="32" placeholder="Ваш никнейм (необязательно)"><textarea name="body" maxlength="1200" required placeholder="Напишите комментарий…"></textarea><label style="font-size:12px;color:#aab4c3">Фото к комментарию (до 5 МБ)<input name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><button type="submit">Отправить на проверку</button><div class="comment-status" aria-live="polite"></div></form></div>
+
     <div class="news-item">
       <span class="tag">ОБНОВЛЕНИЕ · №003</span>
       <h2 class="news-title">В сеть попали новые кадры из подъезда</h2>
@@ -80,6 +100,8 @@ footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);f
       <p>По словам редакции, в ходе собственных опросов местных жителей и школьников поступили сообщения о возможных нападениях возле подъезда. Эти свидетельства пока не получили независимого подтверждения. Утверждение о побеге из больницы также требует отдельной проверки.</p>
       <p class="muted"><strong>Источник:</strong> видеозапись, переданная редакции. Кадры опубликованы в рамках сатирической хроники.</p>
     </div>
+<div class="comment-box" data-comment-section="news" data-comment-id="003"><h3>💬 КОММЕНТАРИИ</h3><div class="comment-list"><div class="comment-empty">Загружаем комментарии…</div></div><form class="comment-form"><input name="nickname" maxlength="32" placeholder="Ваш никнейм (необязательно)"><textarea name="body" maxlength="1200" required placeholder="Напишите комментарий…"></textarea><label style="font-size:12px;color:#aab4c3">Фото к комментарию (до 5 МБ)<input name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><button type="submit">Отправить на проверку</button><div class="comment-status" aria-live="polite"></div></form></div>
+
     <div class="news-item">
       <div class="section-title">📍 СВОДКА ДНЯ</div>
       <p><strong>Редакция получила видеозапись из подъезда.</strong></p>
@@ -99,6 +121,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);f
     </div>
     <p class="muted" style="font-size:12px;margin-top:10px">Если плеер не отображается, откройте <a href="https://drive.google.com/file/d/1tc0ojefrEw_05DT0xSO8MQswEYnRkILr/view" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline">видео на Google Drive</a>.</p>
   </div>
+  <div class="comment-box" data-comment-section="video" data-comment-id="video-001"><h3>💬 КОММЕНТАРИИ</h3><div class="comment-list"><div class="comment-empty">Загружаем комментарии…</div></div><form class="comment-form"><input name="nickname" maxlength="32" placeholder="Ваш никнейм (необязательно)"><textarea name="body" maxlength="1200" required placeholder="Напишите комментарий…"></textarea><label style="font-size:12px;color:#aab4c3">Фото к комментарию (до 5 МБ)<input name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><button type="submit">Отправить на проверку</button><div class="comment-status" aria-live="polite"></div></form></div>
 </section>
 
 <section class="archive" id="archive">
@@ -111,4 +134,58 @@ footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);f
 </section>
 </main>
 <footer><div class="wrap">© 2026 ЛЕГЕНДЫ РОССИИ · <span style="color:#8792a5;font-size:12px">Материалы сайта носят развлекательный и сатирический характер.</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  const SUPABASE_URL="https://pedavxonyqusezdbipqd.supabase.co";
+  const SUPABASE_KEY="sb_publishable_MnBFPQyaESwpxKg5BIlfsw_WYPdoklX";
+  const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  const bucket="comment-images";
+  function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
+  async function load(box){
+    const list=box.querySelector(".comment-list");
+    const {data,error}=await client.from("comments").select("id,nickname,body,image_path,created_at").eq("section_type",box.dataset.commentSection).eq("section_id",box.dataset.commentId).eq("status","approved").order("created_at",{ascending:false}).limit(50);
+    list.replaceChildren();
+    if(error){list.append(node("div","comment-empty","Не удалось загрузить комментарии."));return;}
+    if(!data.length){list.append(node("div","comment-empty","Пока нет опубликованных комментариев."));return;}
+    for(const item of data){
+      const card=node("article","comment-entry");
+      card.append(node("strong","",item.nickname||"Аноним"));
+      card.append(node("p","",item.body));
+      if(item.image_path){const img=node("img");img.loading="lazy";img.alt="Изображение к комментарию";img.src=client.storage.from(bucket).getPublicUrl(item.image_path).data.publicUrl;card.append(img);}
+      const date=node("time","",new Date(item.created_at).toLocaleString("ru-RU"));card.append(date);list.append(card);
+    }
+  }
+  document.querySelectorAll(".comment-box").forEach(box=>{
+    load(box);
+    box.querySelector("form").addEventListener("submit",async ev=>{
+      ev.preventDefault();
+      const form=ev.currentTarget,button=form.querySelector("button"),status=form.querySelector(".comment-status");
+      const nickname=(form.elements.nickname.value.trim()||"Аноним").slice(0,32);
+      const body=form.elements.body.value.trim();
+      const file=form.elements.image.files[0];
+      if(!body){status.textContent="Напишите текст комментария.";return;}
+      if(body.length>1200){status.textContent="Комментарий слишком длинный.";return;}
+      if(file&&file.size>5*1024*1024){status.textContent="Файл больше 5 МБ.";return;}
+      button.disabled=true;status.textContent="Отправляем…";
+      try{
+        let image_path=null;
+        if(file){
+          const ext=({ "image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif" })[file.type];
+          if(!ext)throw new Error("Можно прикрепить только JPG, PNG, WEBP или GIF.");
+          image_path=crypto.randomUUID()+"."+ext;
+          const {error:uploadError}=await client.storage.from(bucket).upload(image_path,file,{contentType:file.type,upsert:false});
+          if(uploadError)throw uploadError;
+          image_path="comment-images/"+image_path;
+        }
+        const {error}=await client.from("comments").insert({section_type:box.dataset.commentSection,section_id:box.dataset.commentId,nickname,body,image_path,status:"pending"});
+        if(error)throw error;
+        form.reset();status.textContent="Спасибо! Комментарий отправлен на модерацию и появится после одобрения.";
+      }catch(err){status.textContent=err.message||"Не удалось отправить комментарий. Попробуйте позже.";}
+      finally{button.disabled=false;}
+    });
+  });
+})();
+</script>
 </body></html>
