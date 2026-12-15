@@ -94,52 +94,9 @@ footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);f
     <span class="tag">ВИДЕО · МАТЕРИАЛ РЕДАКЦИИ</span>
     <h2 style="margin:10px 0">Кадры из подъезда</h2>
     <p class="muted">Видеозапись, переданная редакции. Кадры публикуются в рамках сатирической хроники; сами по себе они не устанавливают все обстоятельства произошедшего.</p>
-    <div class="custom-video" id="editorVideo">
-      <video id="editorVideoMedia" playsinline preload="metadata">
-        <source src="https://drive.google.com/uc?export=download&id=1tc0ojefrEw_05DT0xSO8MQswEYnRkILr" type="video/mp4">
-      </video>
-      <button class="cv-center" id="cvPlay" type="button" aria-label="Воспроизвести">▶</button>
-      <div class="cv-controls" id="cvControls">
-        <button class="cv-small" id="cvToggle" type="button" aria-label="Пауза">Ⅱ</button>
-        <span class="cv-time" id="cvTime">0:00 / 0:00</span>
-        <input class="cv-progress" id="cvProgress" type="range" min="0" max="1000" value="0" aria-label="Перемотка">
-      </div>
-      <div class="cv-error" id="cvError" hidden>Не удалось загрузить видео. Откройте его на Google Drive.</div>
+    <div style="position:relative;width:min(100%,420px);aspect-ratio:9/16;overflow:hidden;border-radius:12px;background:#05070c;margin:16px auto 0">
+      <iframe src="https://drive.google.com/file/d/1tc0ojefrEw_05DT0xSO8MQswEYnRkILr/preview" title="Кадры из подъезда" allow="autoplay" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
     </div>
-    <style>
-      .custom-video{position:relative;width:min(100%,420px);aspect-ratio:9/16;margin:16px auto 0;background:#05070c;border-radius:12px;overflow:hidden;touch-action:pan-y}
-      .custom-video video{display:block;width:100%;height:100%;object-fit:contain;background:#05070c}
-      .cv-controls{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:linear-gradient(transparent,rgba(0,0,0,.78));opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;pointer-events:none}
-      .custom-video.show-controls .cv-controls{opacity:1;transform:translateY(0);pointer-events:auto}
-      .cv-small,.cv-center{border:0;color:#fff;background:rgba(20,25,34,.78);cursor:pointer}
-      .cv-small{width:36px;height:36px;border-radius:50%;font-size:17px;flex:0 0 36px}
-      .cv-time{font-size:12px;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
-      .cv-progress{position:absolute;left:12px;right:12px;bottom:0;width:calc(100% - 24px);height:3px;margin:0;accent-color:#e7bd62;cursor:pointer}
-      .cv-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;font-size:25px;opacity:0;transition:opacity .2s}
-      .custom-video.paused .cv-center{opacity:1}
-      .cv-error{position:absolute;inset:auto 10px 60px;padding:10px;background:#31151a;color:#fff;border-radius:8px;font-size:13px;text-align:center}
-      @media(hover:hover){.custom-video:hover .cv-controls{opacity:1;transform:translateY(0);pointer-events:auto}}
-    </style>
-    <script>
-      (function(){
-        const box=document.getElementById('editorVideo'),v=document.getElementById('editorVideoMedia');
-        const toggle=document.getElementById('cvToggle'),center=document.getElementById('cvPlay');
-        const bar=document.getElementById('cvProgress'),time=document.getElementById('cvTime');
-        const error=document.getElementById('cvError');let hideTimer;
-        const stamp=n=>{if(!Number.isFinite(n))return '0:00';const m=Math.floor(n/60),sec=Math.floor(n%60);return m+':'+String(sec).padStart(2,'0')};
-        function show(){box.classList.add('show-controls');clearTimeout(hideTimer);if(!v.paused)hideTimer=setTimeout(()=>box.classList.remove('show-controls'),2200)}
-        function play(){v.play().catch(()=>{error.hidden=false;show()})}
-        function sync(){const d=v.duration||0;bar.value=d?Math.round(v.currentTime/d*1000):0;time.textContent=stamp(v.currentTime)+' / '+stamp(d);const p=v.paused;toggle.textContent=p?'▶':'Ⅱ';toggle.setAttribute('aria-label',p?'Воспроизвести':'Пауза');box.classList.toggle('paused',p)}
-        toggle.addEventListener('click',()=>v.paused?play():v.pause());
-        center.addEventListener('click',play);v.addEventListener('click',()=>{if(v.paused)play();else{v.pause();show()}});
-        v.addEventListener('play',()=>{error.hidden=true;sync();show()});v.addEventListener('pause',()=>{sync();show()});
-        v.addEventListener('timeupdate',sync);v.addEventListener('loadedmetadata',sync);v.addEventListener('ended',()=>{sync();show()});
-        v.addEventListener('error',()=>{error.hidden=false;show()});
-        bar.addEventListener('input',()=>{if(v.duration)v.currentTime=Number(bar.value)/1000*v.duration;show()});
-        box.addEventListener('pointermove',show);box.addEventListener('pointerdown',show);box.addEventListener('touchstart',show,{passive:true});
-        sync();show();
-      })();
-    </script>
     <p class="muted" style="font-size:12px;margin-top:10px">Если плеер не отображается, откройте <a href="https://drive.google.com/file/d/1tc0ojefrEw_05DT0xSO8MQswEYnRkILr/view" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline">видео на Google Drive</a>.</p>
   </div>
 </section>
