@@ -177,7 +177,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);f
           image_path=crypto.randomUUID()+"."+ext;
           const {error:uploadError}=await client.storage.from(bucket).upload(image_path,file,{contentType:file.type,upsert:false});
           if(uploadError)throw uploadError;
-          image_path="comment-images/"+image_path;
+          
         }
         const {error}=await client.from("comments").insert({section_type:box.dataset.commentSection,section_id:box.dataset.commentId,nickname,body,image_path,status:"pending"});
         if(error)throw error;
